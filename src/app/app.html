@@ -1,0 +1,52 @@
+<div class="progress" [style.width.%]="progress()"></div>
+
+
+<header class="nav" [class.scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <a routerLink="/" class="logo" id="nav-logo"><span class="logo-mark">B</span>Bino<span class="grad-text">sys</span></a>
+    <nav class="links" [class.open]="menuOpen()">
+      @for (l of links; track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: l.path === '/' }"
+           [id]="'nav-' + l.label.toLowerCase()">{{ l.label }}</a>
+      }
+      <a routerLink="/contact" class="btn btn-primary nav-cta" id="nav-cta">Start a Project →</a>
+    </nav>
+    <button class="burger" [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())" id="nav-burger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <router-outlet (activate)="onActivate()" />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a routerLink="/" class="logo"><span class="logo-mark">B</span>Bino<span class="grad-text">sys</span></a>
+        <p class="muted">Engineering dependable applications, custom software and SaaS products.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        @for (l of links; track l.path) { <a [routerLink]="l.path">{{ l.label }}</a> }
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a routerLink="/services">Application Development</a>
+        <a routerLink="/services">Custom Software</a>
+        <a routerLink="/services">SaaS Products</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@binosys.dev">hello&#64;binosys.dev</a>
+        <span class="muted">Chennai, India</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {{ year }} Binosys Technologies. All rights reserved.</span>
+      <span class="socials"><a href="#">in</a><a href="#">𝕏</a><a href="#">gh</a></span>
+    </div>
+  </div>
+</footer>
